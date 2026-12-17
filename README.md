@@ -38,3 +38,26 @@ Open `http://localhost:5173/` in your browser.
 - `POST /api/medicines` — Create a medicine
 - `PUT /api/medicines/:id` — Update a medicine
 - `DELETE /api/medicines/:id` — Delete a medicine
+- ## AI Development Experience (Code0)
+
+I used the **Code0 VS Code Extension (`frigga.code0`)** connected via OpenRouter to review and verify key parts of **MedStock** during development. Below are 4 specific tasks where I used Code0:
+
+### 1. Backend Controller & Model Validation Review
+* **How Code0 helped:** Reviewed `backend/controllers/medicineController.js` and `backend/models/Medicine.js`, identifying a ReDoS risk in unescaped regex search (`new RegExp(search.trim(), 'i')`), redundant controller-level defaults, in-memory filtering for `low-stock` / `expiring-soon`, and the `res.status(404); throw new Error(...)` pattern.
+* **Independent verification:** Inspected the controller, schema, and routes directly in VS Code and verified how Mongoose validators and `runValidators: true` behave on invalid inputs and updates.
+* **Final outcome:** Identified the validation and error-handling gaps and documented the priority improvements for regex escaping, explicit error objects, and DB-level filtering.
+
+### 2. Database Connection & Error Middleware Review
+* **How Code0 helped:** Audited `backend/config/db.js` and `backend/middleware/errorHandler.js`, highlighting missing startup `MONGO_URI` validation, calling `connectDB()` without awaiting it before `app.listen`, missing runtime connection event listeners, and how reading `res.statusCode` can cause malformed JSON (`SyntaxError`) to fall back to HTTP `500`.
+* **Independent verification:** Checked `db.js`, `errorHandler.js`, and `server.js` directly in the project to confirm how `CastError`, `ValidationError`, and connection failures are currently handled.
+* **Final outcome:** Documented reliability and error-formatting improvements, including checking `err.statusCode || err.status`, handling `entity.parse.failed`, and returning clearer error details.
+
+### 3. Frontend Filtering & API Integration Review
+* **How Code0 helped:** Reviewed `frontend/src/App.jsx` and `frontend/src/api.js` for how Low Stock, Expiring Soon, and search filters work alongside loading and error states.
+* **Independent verification:** Tested and verified the filtering and API request workflows directly in the frontend code and browser (`http://localhost:5173/`).
+* **Final outcome:** Confirmed core inventory workflows and noted areas to tighten error feedback and edge cases.
+
+### 4. README & Setup Documentation Review
+* **How Code0 helped:** Reviewed `README.md` to verify that the overview, features, project structure, setup steps, and API endpoints are clear for a first-time reviewer.
+* **Independent verification:** Checked every setup command, `.env` variable (`PORT`, `MONGO_URI`), and folder path against the `medstock` repository.
+* **Final outcome:** Confirmed the setup instructions and appended the Code0 AI development experience section.
