@@ -61,3 +61,23 @@ I used the **Code0 VS Code Extension (`frigga.code0`)** connected via OpenRouter
 * **How Code0 helped:** Reviewed `README.md` to verify that the overview, features, project structure, setup steps, and API endpoints are clear for a first-time reviewer.
 * **Independent verification:** Checked every setup command, `.env` variable (`PORT`, `MONGO_URI`), and folder path against the `medstock` repository.
 * **Final outcome:** Confirmed the setup instructions and appended the Code0 AI development experience section.
+
+### 5. Test Cases
+
+### 1. Add Medicine
+- **Input:** Valid Medicine Name, Batch No, Expiry Date, Quantity, Reorder Level, and Price.
+- **Expected Result:** Medicine is saved to MongoDB Atlas, appears in the inventory table, and summary cards update accordingly.
+
+### 2. Low Stock Filter (`Low Stock`)
+- **Precondition:** At least one medicine has `Quantity <= Reorder Level` (or `< Reorder Level` per app rule).
+- **Expected Result:** Clicking `Low Stock` filters the table to show low-stock medicines and matches the Low Stock summary count.
+
+### 3. Expiring Soon Filter (`Expiring Soon` — 30 Days)
+- **Precondition:** At least one medicine has an expiry date within the next 30 days.
+- **Expected Result:** Clicking `Expiring Soon` displays expiring items with the `Expiring Soon` status badge and matches the Expiring summary count.
+
+### 4. Search, Edit & Delete
+- **Search:** Typing a medicine name or batch number filters matching records.
+- **Edit:** Updating quantity, price, or expiry date updates both the UI and database.
+- **Delete:** Removing a medicine deletes it from the table and updates dashboard counters.
+
