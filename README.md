@@ -38,7 +38,7 @@ Open `http://localhost:5173/` in your browser.
 - `POST /api/medicines` — Create a medicine
 - `PUT /api/medicines/:id` — Update a medicine
 - `DELETE /api/medicines/:id` — Delete a medicine
-- ## AI Development Experience (Code0)
+## AI Development Experience (Code0)
 
 I used the **Code0 VS Code Extension (`frigga.code0`)** connected via OpenRouter to review and verify key parts of **MedStock** during development. Below are 4 specific tasks where I used Code0:
 
